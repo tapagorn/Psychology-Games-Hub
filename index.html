@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychology Games Hub - ค้นพบตัวตนผ่านเกมแนวจิตวิทยา</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="ศูนย์รวมเกมแนวจิตวิทยา ค้นพบตัวตนผ่านเกม สนุก วิเคราะห์ง่าย และแชร์ผลลัพธ์ได้">
+    <meta name="keywords" content="เกมจิตวิทยา, ทายนิสัย, วิเคราะห์บุคลิกภาพ, Psychology Games">
+    
+    <!-- Google Fonts: Prompt สำหรับภาษาไทยที่สวยงามอ่านง่าย -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome สำหรับ Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           CSS Variables: กำหนด Theme สีตามโจทย์
+           ========================================= */
+        :root {
+            /* Light Mode Colors */
+            --primary: #6C63FF;
+            --secondary: #A855F7;
+            --accent: #EC4899;
+            --bg-color: #F8FAFC;
+            --text-main: #1E293B;
+            --text-muted: #64748b;
+            
+            /* Glassmorphism & UI */
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(255, 255, 255, 0.5);
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            --input-bg: rgba(255, 255, 255, 0.9);
+            --skeleton-base: #e2e8f0;
+            --skeleton-highlight: #f8fafc;
+            
+            /* Gradients */
+            --hero-gradient: linear-gradient(135deg, rgba(108, 99, 255, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --bg-color: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --input-bg: rgba(15, 23, 42, 0.9);
+            --skeleton-base: #1e293b;
+            --skeleton-highlight: #334155;
+            
+            --hero-gradient: linear-gradient(135deg, rgba(108, 99, 255, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+        }
+
+        /* =========================================
+           Global Styles & Resets
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Design Elements */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.5;
+            border-radius: 50%;
+        }
+
+        .shape-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+        }
+
+        .shape-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* =========================================
+           Header & Navbar
+           ========================================= */
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* =========================================
+           Hero Section
+           ========================================= */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--hero-gradient);
+            border-radius: 24px;
+            margin: 20px 0;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-scroll {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-scroll:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        /* =========================================
+           Controls (Search, Filter, Sort)
+           ========================================= */
+        .controls-section {
+            margin-bottom: 40px;
+        }
+
+        .search-sort-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .sort-box select {
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .category-btn:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* =========================================
+           Game Cards Grid
+           ========================================= */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Desktop default */
+            gap: 25px;
+            margin-bottom: 60px;
+            min-height: 400px; /* ลดการกระตุกเวลาโหลด */
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(16px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .game-card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-play {
+            width: 100%;
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-play:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* =========================================
+           Loading Skeletons
+           ========================================= */
+        .skeleton {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .skeleton-img {
+            height: 180px;
+            width: 100%;
+        }
+
+        .skeleton-content {
+            padding: 20px;
+        }
+
+        .skeleton-text {
+            height: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .skeleton-btn {
+            height: 40px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .shimmer {
+            background: var(--skeleton-base);
+            background-image: linear-gradient(
+                90deg,
+                var(--skeleton-base) 0px,
+                var(--skeleton-highlight) 40px,
+                var(--skeleton-base) 80px
+            );
+            background-size: 600px;
+            animation: shimmer 1.5s infinite linear;
+        }
+
+        /* =========================================
+           Empty State
+           ========================================= */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           Footer
+           ========================================= */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* =========================================
+           Animations
+           ========================================= */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -300px 0; }
+            100% { background-position: 300px 0; }
+        }
+
+        /* =========================================
+           Responsive Design (CSS Grid)
+           ========================================= */
+        @media (max-width: 1024px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr); /* Tablet = 2 คอลัมน์ */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-sort-bar {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .games-grid {
+                grid-template-columns: 1fr; /* Mobile = 1 คอลัมน์ */
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Shapes สำหรับ Glassmorphism -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-brain"></i>
+                Psychology Hub
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>ค้นพบตัวตนผ่านเกมแนวจิตวิทยา</h1>
+            <p>สนุก วิเคราะห์ง่าย และแชร์ผลลัพธ์ได้ รวบรวมแบบทดสอบและเกมจิตวิทยาที่ดีที่สุดไว้ในที่เดียว</p>
+            <a href="#games-section" class="btn-scroll">เริ่มสำรวจเกม <i class="fa-solid fa-arrow-down ml-2"></i></a>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section" id="games-section">
+            <div class="search-sort-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ค้นหาชื่อเกม, หมวดหมู่ หรือคำอธิบาย...">
+                </div>
+                <div class="sort-box">
+                    <select id="sortSelect">
+                        <option value="newest">อัปเดตล่าสุด (Newest)</option>
+                        <option value="oldest">เก่าสุด (Oldest)</option>
+                        <option value="az">ชื่อเกม A-Z</option>
+                        <option value="za">ชื่อเกม Z-A</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="categories" id="categoryContainer">
+                <!-- หมวดหมู่จะถูก Generate ด้วย JavaScript -->
+                <button class="category-btn active" data-category="All">All</button>
+            </div>
+        </section>
+
+        <!-- Games Grid -->
+        <main class="games-grid" id="gamesGrid">
+            <!-- Skeleton Loading Cards -->
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Psychology Games Hub</p>
+        <p style="font-size: 0.85rem; opacity: 0.7;"><i class="fa-brands fa-google"></i> Powered by Getthru Company</p>
+    </footer>
+
+    <!-- =========================================
+         JavaScript Logic
+         ========================================= -->
+    <script>
+        /**
+         * 1. การตั้งค่า URL ของ Google Sheet
+         * วิธีทำ: 
+         * - สร้าง Google Sheet นำข้อมูลใส่ตามหัวข้อ
+         * - ไปที่ Extensions -> Apps Script
+         * - เขียนสคริปต์แปลงข้อมูลเป็น JSON และ Publish เป็น Web App (ได้ URL มา)
+         * - หรือใช้เว็บ 3rd party ที่แปลง Sheet เป็น JSON API
+         */
+        const SHEET_URL = "https://script.google.com/macros/s/AKfycbzqu9POR7wJbJLzwV2zF6IM171pNrj6es_8S1KvvyZcsWboMFrn0tpWNUF8mut6h1qfuw/exec"; // นำ URL จริงมาใส่ที่นี่เมื่อพร้อม
+
+        // ตัวแปรสำหรับเก็บ State (ข้อมูลสถานะของแอปพลิเคชัน)
+        let gamesData = [];
+        let filteredData = [];
+        let uniqueCategories = ["All"];
+        
+        let currentFilter = "All";
+        let searchQuery = "";
+        let currentSort = "newest";
+
+        // Element References
+        const gamesGrid = document.getElementById('gamesGrid');
+        const searchInput = document.getElementById('searchInput');
+        const sortSelect = document.getElementById('sortSelect');
+        const categoryContainer = document.getElementById('categoryContainer');
+        const themeToggle = document.getElementById('themeToggle');
+
+        // ==========================================
+        // Mock Data: ข้อมูลสำรองเพื่อให้ระบบทำงานได้แม้ยังไม่มี Google Sheet
+        // ==========================================
+        const mockData = [
+            { id: 1, game_name: "สิ่งแรกที่คุณเห็น", description: "ภาพลวงตานี้บอกอะไรเกี่ยวกับคุณ? สิ่งแรกที่คุณสังเกตเห็นจะเผยให้เห็นบุคลิกภาพที่ซ่อนอยู่ของคุณอย่างแม่นยำ", category: "Personality", thumbnail: "https://images.unsplash.com/photo-1541178735493-479c1a27ed24?auto=format&fit=crop&w=600&q=80", game_url: "#", status: "Active" },
+            { id: 2, game_name: "เลือกที่นั่งประชุม", description: "วิเคราะห์บทบาททางสังคม ความเป็นผู้นำ และการทำงานเป็นทีม จากตำแหน่งเก้าอี้ที่คุณเลือกนั่งในห้องประชุม", category: "Social Psychology", thumbnail: "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=600&q=80", game_url: "#", status: "Active" },
+            { id: 3, game_name: "แบบทดสอบสีที่ชอบ", description: "สีโปรดของคุณสะท้อนสภาวะอารมณ์และแรงจูงใจในปัจจุบันของคุณอย่างไร มาค้นหาคำตอบกัน", category: "Self Discovery", thumbnail: "https://images.unsplash.com/photo-1502691857118-84620eca4ca6?auto=format&fit=crop&w=600&q=80", game_url: "#", status: "Active" },
+            { id: 4, game_name: "สัตว์ตัวไหนคือคุณ", description: "คุณมีลักษณะนิสัยเหมือนสัตว์ชนิดใด? สิงโตที่ดุดัน นกฮูกที่ชาญฉลาด หรือสุนัขที่ซื่อสัตย์", category: "Personality", thumbnail: "https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=600&q=80", game_url: "#", status: "Active" },
+            { id: 5, game_name: "จัดกระเป๋าเดินทาง", description: "วิธีที่คุณเลือกสิ่งของลงกระเป๋าเดินทาง บอกถึงวิธีรับมือกับปัญหาและความเครียดในชีวิตของคุณ", category: "Psychology", thumbnail: "https://images.unsplash.com/photo-1553531384-cc64ac80f931?auto=format&fit=crop&w=600&q=80", game_url: "#", status: "Active" },
+            { id: 6, game_name: "ภาษารักของคุณคืออะไร", description: "ค้นหา Love Language ของคุณ เพื่อความสัมพันธ์ที่ดียิ่งขึ้นกับคนรักและคนรอบข้าง", category: "Relationship", thumbnail: "https://images.unsplash.com/photo-1518199268815-95a17b2512b4?auto=format&fit=crop&w=600&q=80", game_url: "#", status: "Active" },
+            { id: 7, game_name: "ประตูมิติไหนที่คุณจะเปิด", description: "เลือกประตู 1 บานจาก 6 บาน เพื่อดูว่าจิตใต้สำนึกของคุณกำลังต้องการอะไรมากที่สุดในตอนนี้", category: "Self Discovery", thumbnail: "https://images.unsplash.com/photo-1481018085669-2bc6e4f00bc3?auto=format&fit=crop&w=600&q=80", game_url: "#", status: "Inactive" },
+            { id: 8, game_name: "วาดรูปบ้านในฝัน", description: "รายละเอียดในภาพวาดบ้านของคุณ สะท้อนถึงมุมมองที่คุณมีต่อครอบครัวและความมั่นคงในชีวิต", category: "Psychology", thumbnail: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80", game_url: "#", status: "Active" }
+        ];
+
+        // ==========================================
+        // Initialize Application (เริ่มการทำงาน)
+        // ==========================================
+        async function init() {
+            initTheme();       // จัดการ Dark/Light Mode
+            renderSkeletons(); // แสดง Loading 8 ใบ
+
+            try {
+                // พยายามดึงข้อมูลจาก Google Sheet
+                if (SHEET_URL !== "GOOGLE_SHEET_JSON_URL") {
+                    const response = await fetch(SHEET_URL);
+                    if (!response.ok) throw new Error("Network response was not ok");
+                    gamesData = await response.json();
+                } else {
+                    // หากยังไม่ได้ตั้ง URL ให้ใช้ Mock Data จำลองการโหลด 1 วินาที
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    gamesData = [...mockData];
+                }
+
+                extractCategories(); // ดึงหมวดหมู่ทั้งหมด
+                applyFiltersAndSort(); // กรองและแสดงผลข้อมูล
+
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                // กรณีดึง API ล้มเหลว ให้ใช้ Mock Data แทนเพื่อไม่ให้เว็บพัง
+                gamesData = [...mockData];
+                extractCategories();
+                applyFiltersAndSort();
+            }
+        }
+
+        // ==========================================
+        // Core Logic (จัดการข้อมูล)
+        // ==========================================
+
+        // แยกหมวดหมู่แบบไม่ซ้ำกัน
+        function extractCategories() {
+            const cats = new Set(gamesData.map(game => game.category));
+            uniqueCategories = ["All", ...Array.from(cats)].sort();
+            renderCategories();
+        }
+
+        // กรองและเรียงลำดับข้อมูล
+        function applyFiltersAndSort() {
+            // 1. Filter by Category
+            let result = gamesData;
+            if (currentFilter !== "All") {
+                result = result.filter(game => game.category === currentFilter);
+            }
+
+            // 2. Filter by Search Query
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                result = result.filter(game => 
+                    game.game_name.toLowerCase().includes(query) ||
+                    game.description.toLowerCase().includes(query) ||
+                    game.category.toLowerCase().includes(query)
+                );
+            }
+
+            // 3. Sort Data
+            result.sort((a, b) => {
+                switch(currentSort) {
+                    case "az": return a.game_name.localeCompare(b.game_name, 'th');
+                    case "za": return b.game_name.localeCompare(a.game_name, 'th');
+                    case "newest": return b.id - a.id; // สมมติว่า ID มาก = ใหม่กว่า
+                    case "oldest": return a.id - b.id; // สมมติว่า ID น้อย = เก่ากว่า
+                    default: return 0;
+                }
+            });
+
+            filteredData = result;
+            renderCards();
+        }
+
+        // ==========================================
+        // Render UI (วาดหน้าจอ)
+        // ==========================================
+
+        // สร้างปุ่มหมวดหมู่
+        function renderCategories() {
+            categoryContainer.innerHTML = '';
+            uniqueCategories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = `category-btn ${currentFilter === cat ? 'active' : ''}`;
+                btn.innerText = cat;
+                btn.onclick = () => {
+                    currentFilter = cat;
+                    // Update Active Class
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    applyFiltersAndSort();
+                };
+                categoryContainer.appendChild(btn);
+            });
+        }
+
+        // สร้าง Card แสดงเกม
+        function renderCards() {
+            gamesGrid.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                renderEmptyState();
+                return;
+            }
+
+            filteredData.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                
+                // ตรวจสอบสถานะ ถ้า Inactive ให้ปุ่มเป็นสีเทาและกดไม่ได้
+                const isActive = game.status && game.status.toLowerCase() === 'active';
+                // อัปเดตฟังก์ชันในปุ่มเพื่อให้ดักจับการคลิกและส่งข้อมูลไปยัง Google Sheet
+                const btnHtml = isActive 
+                    ? `<button class="btn-play" onclick="trackAndPlay('${game.id}', '${game.game_name}', '${game.game_url}')"><i class="fa-solid fa-play"></i> เล่นเกม</button>`
+                    : `<button class="btn-play" style="opacity:0.5; cursor:not-allowed;" disabled><i class="fa-solid fa-lock"></i> เร็วๆ นี้</button>`;
+
+                // รูปภาพ fallback หากไม่มี URL
+                const imgUrl = game.thumbnail ? game.thumbnail : 'https://via.placeholder.com/600x400?text=No+Image';
+
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${imgUrl}" alt="${game.game_name}" class="card-img" loading="lazy" onerror="this.src='https://via.placeholder.com/600x400?text=Image+Error'">
+                        <span class="category-badge">${game.category}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${game.game_name}</h3>
+                        <p class="card-desc">${game.description}</p>
+                        ${btnHtml}
+                    </div>
+                `;
+                gamesGrid.appendChild(card);
+            });
+        }
+
+        // แสดง Skeleton ตอนโหลด
+        function renderSkeletons() {
+            gamesGrid.innerHTML = '';
+            for (let i = 0; i < 8; i++) {
+                gamesGrid.innerHTML += `
+                    <div class="skeleton">
+                        <div class="skeleton-img shimmer"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-text shimmer" style="width: 80%;"></div>
+                            <div class="skeleton-text shimmer" style="width: 100%;"></div>
+                            <div class="skeleton-text shimmer" style="width: 60%;"></div>
+                            <div class="skeleton-btn shimmer"></div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // แสดงหน้าเมื่อไม่พบข้อมูล
+        function renderEmptyState() {
+            gamesGrid.innerHTML = `
+                <div class="empty-state">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <h2>ไม่พบเกมที่ตรงกับคำค้นหา</h2>
+                    <p style="color: var(--text-muted); margin-top: 10px;">ลองเปลี่ยนคำค้นหา หรือเลือกหมวดหมู่อื่นดูสิ</p>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // Tracking Logic (เก็บสถิติผู้เล่น)
+        // ==========================================
+        
+        // ฟังก์ชันดึงหรือสร้าง Visitor ID เพื่อระบุตัวตนผู้ใช้
+        function getVisitorId() {
+            let vid = localStorage.getItem('visitor_id');
+            if (!vid) {
+                // หากไม่มี สร้าง ID แบบสุ่ม และบันทึกไว้ในเบราว์เซอร์
+                vid = 'vid_' + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+                localStorage.setItem('visitor_id', vid);
+            }
+            return vid;
+        }
+
+        // ฟังก์ชันเมื่อผู้ใช้กดปุ่มเล่นเกม
+        function trackAndPlay(gameId, gameName, gameUrl) {
+            // 1. เปิดเกมทันทีในแท็บใหม่เพื่อไม่ให้ผู้ใช้รู้สึกว่าโหลดนาน
+            window.open(gameUrl, '_blank');
+
+            // 2. ส่งข้อมูลแบบ Background (POST Request) ไปที่ Google Apps Script
+            if (SHEET_URL !== "GOOGLE_SHEET_JSON_URL") {
+                const payload = {
+                    visitor_id: getVisitorId(),
+                    user_agent: navigator.userAgent, // เก็บข้อมูลเบราว์เซอร์และระบบปฏิบัติการ
+                    game_id: gameId,
+                    game_name: gameName
+                };
+
+                // ใช้ mode: 'no-cors' เพื่อยิงข้อมูลแบบ Fire-and-forget 
+                // ป้องกันปัญหาการตั้งค่า Cross-Origin จากเซิร์ฟเวอร์ Google
+                fetch(SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                }).catch(err => console.error('Tracking Error:', err));
+            }
+        }
+
+        // ==========================================
+        // Event Listeners (รับการกระทำจากผู้ใช้)
+        // ==========================================
+
+        // ค้นหา (Real-time)
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            applyFiltersAndSort();
+        });
+
+        // เรียงลำดับ
+        sortSelect.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            applyFiltersAndSort();
+        });
+
+        // ==========================================
+        // Dark Mode Logic
+        // ==========================================
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const icon = themeToggle.querySelector('i');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                icon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const body = document.body;
+            const icon = themeToggle.querySelector('i');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                icon.className = 'fa-solid fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                icon.className = 'fa-solid fa-sun';
+            }
+        });
+
+        // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.onload = init;
+
+    </script>
+</body>
+</html>
